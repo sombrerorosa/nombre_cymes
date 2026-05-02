@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clasificación de Nombres de Marca</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Cormorant+Garamond:ital,wght@1,300&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#1a1a1a;font-family:'DM Sans',sans-serif;display:flex;flex-direction:column;align-items:center;padding:28px 16px;min-height:100vh;}
+
+.nav{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap;justify-content:center;}
+.ntab{padding:7px 15px;border-radius:100px;font-family:'DM Sans',sans-serif;font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.4);cursor:pointer;transition:all .2s;}
+.ntab.on{background:#C4929A;color:#fff;border-color:#C4929A;}
+
+.stage{width:100%;max-width:960px;}
+
+/* ── RATIO SLIDES (16:9) ── */
+.slide{display:none;width:100%;}
+.slide.on{display:block;}
+.sr{aspect-ratio:16/9;position:relative;overflow:hidden;}
+.ink{background:#111010;}
+.crm{background:#EFEBE5;}
+
+.sh{position:absolute;top:0;left:0;right:0;padding:4% 5% 0;display:flex;align-items:center;justify-content:space-between;z-index:5;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:clamp(9px,1.4vw,14px);font-weight:300;letter-spacing:.2em;text-transform:lowercase;}
+.logo b{font-weight:300;color:#C4929A;}
+.ll{color:rgba(255,255,255,.4);}
+.ld{color:rgba(17,16,16,.35);}
+.tag{font-family:'DM Sans',sans-serif;font-size:clamp(7px,.9vw,9px);font-weight:400;letter-spacing:.22em;text-transform:uppercase;}
+.tl{color:rgba(255,255,255,.25);}
+.td{color:rgba(17,16,16,.25);}
+
+.abar{position:absolute;top:0;bottom:0;left:0;width:clamp(2px,.35%,4px);background:#C4929A;z-index:5;}
+.ghost{position:absolute;font-family:'Barlow Condensed',sans-serif;font-weight:900;line-height:1;pointer-events:none;z-index:1;letter-spacing:-.05em;font-size:clamp(60px,13vw,120px);bottom:-2%;right:3%;}
+.gi{color:rgba(255,255,255,.03);}
+.gc{color:rgba(17,16,16,.04);}
+
+.sb {position:absolute;bottom:0;left:0;right:0;padding:0 5% 7%;z-index:5;}
+.sbm{position:absolute;top:18%;bottom:0;left:0;right:0;display:flex;flex-direction:column;justify-content:center;padding:0 5% 5%;z-index:5;}
+.sbf{position:absolute;top:16%;bottom:0;left:0;right:0;display:flex;padding:3% 5%;gap:4%;z-index:5;}
+
+.ey{font-family:'DM Sans',sans-serif;font-size:clamp(6px,.9vw,9px);font-weight:400;letter-spacing:.28em;text-transform:uppercase;margin-bottom:clamp(4px,1%,10px);}
+.el{color:rgba(255,255,255,.35);}
+.er{color:#C4929A;}
+.ed{color:rgba(17,16,16,.38);}
+
+.hl{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.88;}
+.hxl{font-size:clamp(36px,8.5vw,82px);}
+.hlg{font-size:clamp(28px,6.5vw,62px);}
+.hwh{color:#fff;}
+.hdk{color:#111010;}
+.hro{color:#C4929A;}
+
+.dv{height:1px;margin:clamp(6px,1.2%,12px) 0;width:clamp(20px,4%,40px);}
+.dvl{background:rgba(255,255,255,.18);}
+.dvr{background:#C4929A;}
+
+.bt{font-family:'DM Sans',sans-serif;font-size:clamp(7px,1.1vw,11px);font-weight:300;line-height:1.65;}
+.btl{color:rgba(255,255,255,.45);}
+.btd{color:rgba(17,16,16,.5);}
+
+.col{flex:1;display:flex;flex-direction:column;}
+.cdiv{width:1px;background:rgba(17,16,16,.1);align-self:stretch;flex-shrink:0;}
+.clbl{font-family:'DM Sans',sans-serif;font-size:clamp(6px,.8vw,8px);font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:#C4929A;margin-bottom:clamp(6px,1.2%,12px);}
+.cn{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(12px,2.4vw,24px);letter-spacing:.02em;line-height:1.1;color:#111010;}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.5%,16px);width:100%;}
+.pcard{padding:clamp(8px,1.5%,14px);border:1px solid rgba(255,255,255,.08);border-radius:4px;}
+.pcard.ft{border-color:rgba(196,146,154,.4);}
+.ptitle{font-family:'DM Sans',sans-serif;font-size:clamp(6px,.8vw,8px);font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#C4929A;margin-bottom:clamp(3px,.6%,6px);}
+.pnames{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(11px,2vw,20px);line-height:1.1;letter-spacing:.02em;color:rgba(255,255,255,.8);}
+
+.ilist{display:flex;flex-direction:column;gap:clamp(4px,.8%,8px);margin-top:clamp(6px,1.2%,12px);}
+.iitem{display:flex;align-items:flex-start;gap:clamp(4px,.8%,8px);}
+.dr{width:clamp(3px,.45%,5px);height:clamp(3px,.45%,5px);border-radius:50%;background:#C4929A;flex-shrink:0;margin-top:.35em;}
+.itx{font-family:'DM Sans',sans-serif;font-size:clamp(7px,1vw,10px);font-weight:300;line-height:1.5;color:rgba(17,16,16,.6);}
+
+/* ── MAPA PAGES (full width, no scroll) ── */
+.mapa{display:none;width:100%;background:#111010;padding:2.5% 4% 2%;}
+.mapa.on{display:block;}
+
+.mhdr{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:1.6%;border-bottom:1px solid rgba(196,146,154,.2);margin-bottom:1.6%;}
+.mhdr-left{}
+.mcat{font-family:'DM Sans',sans-serif;font-size:clamp(6px,.8vw,9px);font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:#C4929A;margin-bottom:4px;}
+.mtitle{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(22px,3.4vw,44px);color:#fff;letter-spacing:-.01em;line-height:1;}
+.mtitle .ro{color:#C4929A;}
+.mhdr-right{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(11px,1.3vw,15px);color:rgba(255,255,255,.3);letter-spacing:.06em;text-align:right;}
+
+/* TABLE */
+.mt{width:100%;border-collapse:collapse;table-layout:fixed;}
+
+.ncell{padding:clamp(5px,.9%,10px) clamp(4px,.7%,8px);text-align:center;vertical-align:bottom;border-left:1px solid rgba(255,255,255,.06);}
+.ncell:first-child{border-left:none;text-align:left;}
+.nbar{height:3px;background:#C4929A;border-radius:2px;margin-bottom:7px;}
+.nhl{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;color:#fff;line-height:1;}
+.nhl.ro{color:#C4929A;}
+
+.acell{padding:clamp(5px,.85%,10px) clamp(5px,.9%,10px);border-top:1px solid rgba(255,255,255,.07);vertical-align:middle;}
+.albl{display:flex;align-items:center;gap:5px;}
+.aico{font-size:10px;flex-shrink:0;}
+.aname{font-family:'DM Sans',sans-serif;font-size:clamp(6px,.72vw,8px);font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:#C4929A;}
+
+.vcell{padding:clamp(5px,.85%,10px) clamp(4px,.7%,8px);border-top:1px solid rgba(255,255,255,.07);border-left:1px solid rgba(255,255,255,.06);vertical-align:top;text-align:center;}
+.vt{font-family:'DM Sans',sans-serif;font-size:clamp(7px,.88vw,10px);font-weight:300;line-height:1.5;color:rgba(255,255,255,.6);}
+
+.disp{display:inline-flex;align-items:center;gap:4px;}
+.dd{width:6px;height:6px;border-radius:50%;}
+.dh{background:#C4929A;}
+.dm{background:rgba(255,255,255,.28);}
+.dl{font-family:'DM Sans',sans-serif;font-size:clamp(6px,.72vw,8px);font-weight:500;letter-spacing:.12em;text-transform:uppercase;}
+.dl.h{color:#C4929A;}
+.dl.m{color:rgba(255,255,255,.38);}
+
+.mfoot{margin-top:1.6%;border-top:1px solid rgba(196,146,154,.2);padding-top:1.2%;display:flex;align-items:center;gap:2%;}
+.fleft{display:flex;align-items:center;gap:7px;flex-shrink:0;}
+.fico{font-size:15px;}
+.flbl{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(10px,1.2vw,14px);color:#fff;letter-spacing:.05em;}
+.fsep{width:1px;background:rgba(255,255,255,.1);align-self:stretch;flex-shrink:0;}
+.ftxt{font-family:'DM Sans',sans-serif;font-size:clamp(7px,.9vw,10px);font-weight:300;line-height:1.5;color:rgba(255,255,255,.4);flex:1;}
+.ftags{display:flex;gap:clamp(6px,1.4%,14px);flex-shrink:0;}
+.ftag{display:flex;flex-direction:column;align-items:center;gap:3px;}
+.ftico{font-size:clamp(10px,1.3vw,15px);}
+.ftlbl{font-family:'DM Sans',sans-serif;font-size:clamp(5px,.62vw,7px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.26);}
+
+/* DOTS */
+.sdots{display:flex;gap:8px;margin-top:20px;justify-content:center;}
+.dn{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .2s;cursor:pointer;border:none;}
+.dn.on{background:#C4929A;}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <button class="ntab on" onclick="go(0,this)">01 · Intro</button>
+  <button class="ntab"    onclick="go(1,this)">02 · Por Origen</button>
+  <button class="ntab"    onclick="go(2,this)">03 · Por Perfil</button>
+  <button class="ntab"    onclick="go(3,this)">04 · Mapa Familiar</button>
+  <button class="ntab"    onclick="go(4,this)">05 · Mapa Italiano</button>
+  <button class="ntab"    onclick="go(5,this)">06 · Mapa Producto</button>
+  <button class="ntab"    onclick="go(6,this)">07 · Insight Final</button>
+</div>
+
+<div class="stage">
+
+<!-- ══ S1 · PORTADA ══ -->
+<div class="slide on" id="s0"><div class="sr ink">
+  <div class="ghost gi">01</div>
+  <div class="sh"><div class="logo ll">sombrero <b>rosa</b></div><div class="tag tl">Análisis Estratégico</div></div>
+  <div class="sb">
+    <div class="ey el">Curaduría de identidad</div>
+    <div class="hl hxl hwh">DECODI<br>FICAMOS<br>EL <span class="hro">NOMBRE</span><br>CORRECTO.</div>
+    <div class="dv dvl"></div>
+    <div class="bt btl">El nombre no es un detalle estético — es el primer diferencial de marca.</div>
+  </div>
+</div></div>
+
+<!-- ══ S2 · POR ORIGEN ══ -->
+<div class="slide" id="s1"><div class="sr crm">
+  <div class="abar"></div>
+  <div class="ghost gc">02</div>
+  <div class="sh"><div class="logo ld">sombrero <b>rosa</b></div><div class="tag td">Clasificación por Origen</div></div>
+  <div class="sbf">
+    <div class="col">
+      <div class="clbl">Origen Familiar</div>
+      <div class="cn">Ayell</div>
+      <div class="cn">Alve</div>
+      <div class="cn">Aielva</div>
+    </div>
+    <div class="cdiv"></div>
+    <div class="col">
+      <div class="clbl">Origen Italiano</div>
+      <div class="cn">Azra</div>
+      <div class="cn">Arenza</div>
+      <div class="cn">Aqua Fonte</div>
+      <div class="cn">Botiglia</div>
+      <div class="cn">Bere Chiaro</div>
+    </div>
+    <div class="cdiv"></div>
+    <div class="col">
+      <div class="clbl">Asociado al Producto</div>
+      <div class="cn">Fontia</div>
+      <div class="cn">Acequia</div>
+      <div class="cn">Aflu</div>
+      <div class="cn">Luvia</div>
+      <div class="cn">Zano</div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══ S3 · POR PERFIL ══ -->
+<div class="slide" id="s2"><div class="sr ink">
+  <div class="ghost gi">03</div>
+  <div class="sh"><div class="logo ll">sombrero <b>rosa</b></div><div class="tag tl">Clasificación por Perfil</div></div>
+  <div class="sbm">
+    <div class="ey el">Posicionamiento de marca</div>
+    <div class="hl hlg hwh" style="margin-bottom:3%;">PERFIL <span class="hro">ESTRATÉGICO</span></div>
+    <div class="pgrid">
+      <div class="pcard ft"><div class="ptitle">Tradicional y Robusta</div><div class="pnames">Azra · Bere Chiaro<br>Acequia · Aqua Fonte</div></div>
+      <div class="pcard"><div class="ptitle">Moderna y Tecnológica</div><div class="pnames">Arenza · Zano · Botiglia</div></div>
+      <div class="pcard ft"><div class="ptitle">Minimalista y Premium</div><div class="pnames">Ayell · Fontia · Alve · Luvia</div></div>
+      <div class="pcard"><div class="ptitle">Ágil y Joven</div><div class="pnames">Aflu</div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══ S4 · MAPA — ORIGEN FAMILIAR (3 nombres) ══ -->
+<div class="mapa" id="s3">
+  <div class="mhdr">
+    <div class="mhdr-left">
+      <div class="mcat">Mapa de Nombres · Origen Familiar</div>
+      <div class="mtitle">AYELL · ALVE · AIELVA</div>
+    </div>
+    <div class="mhdr-right">04 / 07<br>3 nombres</div>
+  </div>
+  <table class="mt">
+    <colgroup><col style="width:14%"><col style="width:28.6%"><col style="width:28.6%"><col style="width:28.6%"></colgroup>
+    <thead><tr>
+      <td class="ncell"></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(18px,3vw,38px);">AYELL</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(18px,3vw,38px);">ALVE</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(18px,3vw,38px);">AIELVA</div></td>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Significado</span></div></td>
+        <td class="vcell"><div class="vt">Nombre familiar, único y moderno de sonido suave y elegante.</div></td>
+        <td class="vcell"><div class="vt">Nace de álveo, el cauce natural por donde fluye el agua.</div></td>
+        <td class="vcell"><div class="vt">Raíz familiar con sonido distintivo, cálido y memorable.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Esencia</span></div></td>
+        <td class="vcell"><div class="vt">Distinción, identidad propia y simplicidad premium.</div></td>
+        <td class="vcell"><div class="vt">Origen, movimiento y crecimiento natural.</div></td>
+        <td class="vcell"><div class="vt">Cercanía, calidez y diferencial con historia familiar.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Personalidad</span></div></td>
+        <td class="vcell"><div class="vt">Minimalista, premium y fácil de recordar.</div></td>
+        <td class="vcell"><div class="vt">Natural, moderno, joven y profundo.</div></td>
+        <td class="vcell"><div class="vt">Cercano, cálido y con identidad propia.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Beneficio Clave</span></div></td>
+        <td class="vcell"><div class="vt">Posiciona en el segmento premium. Fácil de pronunciar en cualquier mercado.</div></td>
+        <td class="vcell"><div class="vt">Corto, con significado real y fuerte identidad de marca.</div></td>
+        <td class="vcell"><div class="vt">Genera vínculo emocional. Su diferencial es el origen familiar.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Por qué elegirlo</span></div></td>
+        <td class="vcell"><div class="vt">Porque transmite exclusividad sin esfuerzo. Se instala en la memoria.</div></td>
+        <td class="vcell"><div class="vt">Porque comunica origen y flujo en su forma más pura.</div></td>
+        <td class="vcell"><div class="vt">Porque combina raíz familiar con carácter único e irrepetible.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Disponibilidad</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="mfoot">
+    <div class="fleft"><span class="flbl">Nuestra Esencia</span></div>
+    <div class="fsep"></div>
+    <div class="ftxt">Agua que fluye con propósito. Movimiento, calidad y confianza para llegar más lejos, todos los días.</div>
+    <div class="ftags">
+      <div class="ftag"><span class="ftlbl">Agua</span></div>
+      <div class="ftag"><span class="ftlbl">Hielo</span></div>
+      <div class="ftag"><span class="ftlbl">Pureza</span></div>
+      <div class="ftag"><span class="ftlbl">Confianza</span></div>
+      <div class="ftag"><span class="ftlbl">Flujo</span></div>
+      <div class="ftag"><span class="ftlbl">Futuro</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S5 · MAPA — ORIGEN ITALIANO (5 nombres) ══ -->
+<div class="mapa" id="s4">
+  <div class="mhdr">
+    <div class="mhdr-left">
+      <div class="mcat">Mapa de Nombres · Origen Italiano</div>
+      <div class="mtitle">AZRA · ARENZA · AQUA FONTE · BOTIGLIA · BERE CHIARO</div>
+    </div>
+    <div class="mhdr-right">05 / 07<br>5 nombres</div>
+  </div>
+  <table class="mt">
+    <colgroup><col style="width:13%"><col style="width:17.4%"><col style="width:17.4%"><col style="width:17.4%"><col style="width:17.4%"><col style="width:17.4%"></colgroup>
+    <thead><tr>
+      <td class="ncell"></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(14px,2.2vw,28px);">AZRA</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(14px,2.2vw,28px);">ARENZA</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(11px,1.6vw,20px);">AQUA FONTE</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(12px,1.8vw,24px);">BOTIGLIA</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(10px,1.4vw,18px);">BERE CHIARO</div></td>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Significado</span></div></td>
+        <td class="vcell"><div class="vt">Nombre corto y moderno de sonoridad poderosa.</div></td>
+        <td class="vcell"><div class="vt">Inspiración europea/italiana. Transmite nivel y visión.</div></td>
+        <td class="vcell"><div class="vt">Fuente de agua pura. Origen natural y auténtico.</div></td>
+        <td class="vcell"><div class="vt">Botella en italiano. Vínculo directo con el producto.</div></td>
+        <td class="vcell"><div class="vt">"Beber claro" en italiano. Pureza y transparencia.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Esencia</span></div></td>
+        <td class="vcell"><div class="vt">Energía, frescura y personalidad.</div></td>
+        <td class="vcell"><div class="vt">Confianza, nivel y visión empresarial.</div></td>
+        <td class="vcell"><div class="vt">Pureza, autenticidad y origen.</div></td>
+        <td class="vcell"><div class="vt">Concreción, producto y transparencia.</div></td>
+        <td class="vcell"><div class="vt">Sofisticación, claridad y legado italiano.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Personalidad</span></div></td>
+        <td class="vcell"><div class="vt">Impactante, audaz e innovador.</div></td>
+        <td class="vcell"><div class="vt">Elegante, sólida, premium y diferencial.</div></td>
+        <td class="vcell"><div class="vt">Auténtica, pura y confiable.</div></td>
+        <td class="vcell"><div class="vt">Directa, honesta y funcional.</div></td>
+        <td class="vcell"><div class="vt">Sofisticada, culta y europea.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Beneficio Clave</span></div></td>
+        <td class="vcell"><div class="vt">Llama la atención. Marca con carácter propio.</div></td>
+        <td class="vcell"><div class="vt">Diferencia y posiciona en nivel superior.</div></td>
+        <td class="vcell"><div class="vt">Comunica pureza sin explicación. Alta credibilidad.</div></td>
+        <td class="vcell"><div class="vt">Sin ambigüedad. El nombre ya explica el producto.</div></td>
+        <td class="vcell"><div class="vt">Evoca calidad europea. Diferencial premium.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Por qué elegirlo</span></div></td>
+        <td class="vcell"><div class="vt">Porque rompe moldes y deja huella en quien lo escucha.</div></td>
+        <td class="vcell"><div class="vt">Porque transmite nivel, confianza y ambición.</div></td>
+        <td class="vcell"><div class="vt">Porque su origen natural es su mayor argumento.</div></td>
+        <td class="vcell"><div class="vt">Porque convierte el envase en identidad de marca.</div></td>
+        <td class="vcell"><div class="vt">Porque su significado refuerza el producto en cada interacción.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Disponibilidad</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dm"></div><span class="dl m">MEDIA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dm"></div><span class="dl m">MEDIA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="mfoot">
+    <div class="fleft"><span class="flbl">Nuestra Esencia</span></div>
+    <div class="fsep"></div>
+    <div class="ftxt">Agua que fluye con propósito. Movimiento, calidad y confianza para llegar más lejos, todos los días.</div>
+    <div class="ftags">
+      <div class="ftag"><span class="ftlbl">Agua</span></div>
+      <div class="ftag"><span class="ftlbl">Hielo</span></div>
+      <div class="ftag"><span class="ftlbl">Pureza</span></div>
+      <div class="ftag"><span class="ftlbl">Confianza</span></div>
+      <div class="ftag"><span class="ftlbl">Flujo</span></div>
+      <div class="ftag"><span class="ftlbl">Futuro</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S6 · MAPA — ASOCIADO AL PRODUCTO (5 nombres) ══ -->
+<div class="mapa" id="s5">
+  <div class="mhdr">
+    <div class="mhdr-left">
+      <div class="mcat">Mapa de Nombres · Asociado al Producto</div>
+      <div class="mtitle">FONTIA · ACEQUIA · AFLU · LUVIA · ZANO</div>
+    </div>
+    <div class="mhdr-right">06 / 07<br>5 nombres</div>
+  </div>
+  <table class="mt">
+    <colgroup><col style="width:13%"><col style="width:17.4%"><col style="width:17.4%"><col style="width:17.4%"><col style="width:17.4%"><col style="width:17.4%"></colgroup>
+    <thead><tr>
+      <td class="ncell"></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(14px,2.2vw,28px);">FONTIA</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(13px,2vw,26px);">ACEQUIA</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(14px,2.2vw,28px);">AFLU</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(14px,2.2vw,28px);">LUVIA</div></td>
+      <td class="ncell"><div class="nbar"></div><div class="nhl" style="font-size:clamp(14px,2.2vw,28px);">ZANO</div></td>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Significado</span></div></td>
+        <td class="vcell"><div class="vt">Derivado de fuente. Claridad, origen y frescura natural.</div></td>
+        <td class="vcell"><div class="vt">Canal que lleva el agua donde hace falta.</div></td>
+        <td class="vcell"><div class="vt">Nace de afluente, curso de agua que alimenta y hace crecer a otro.</div></td>
+        <td class="vcell"><div class="vt">Evoca lluvia. Poético, natural y profundamente evocador.</div></td>
+        <td class="vcell"><div class="vt">Nombre de creación, corto e impactante. Sin referencia directa.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Esencia</span></div></td>
+        <td class="vcell"><div class="vt">Frescura, flujo y origen natural.</div></td>
+        <td class="vcell"><div class="vt">Distribución, servicio, trabajo y legado.</div></td>
+        <td class="vcell"><div class="vt">Abastecimiento, movimiento y expansión.</div></td>
+        <td class="vcell"><div class="vt">Naturaleza, emoción y fluidez.</div></td>
+        <td class="vcell"><div class="vt">Modernidad, impacto y versatilidad.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Personalidad</span></div></td>
+        <td class="vcell"><div class="vt">Limpia, fresca y accesible.</div></td>
+        <td class="vcell"><div class="vt">Tradicional, confiable y con propósito claro.</div></td>
+        <td class="vcell"><div class="vt">Dinámica, joven, cercana y evolutiva.</div></td>
+        <td class="vcell"><div class="vt">Poética, femenina y sensible.</div></td>
+        <td class="vcell"><div class="vt">Moderno, ágil y sin ataduras.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Beneficio Clave</span></div></td>
+        <td class="vcell"><div class="vt">Simple, fluido y fácil de pronunciar en cualquier contexto.</div></td>
+        <td class="vcell"><div class="vt">Conecta con la historia y el trabajo real detrás del producto.</div></td>
+        <td class="vcell"><div class="vt">Representa crecimiento y proyección a futuro.</div></td>
+        <td class="vcell"><div class="vt">Evocador y emocional. Destaca en mercados sensibles.</div></td>
+        <td class="vcell"><div class="vt">Corto, moderno y versátil. Escala con la marca.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Por qué elegirlo</span></div></td>
+        <td class="vcell"><div class="vt">Porque su nombre ya describe el origen del producto.</div></td>
+        <td class="vcell"><div class="vt">Porque refleja el propósito de llevar valor donde importa.</div></td>
+        <td class="vcell"><div class="vt">Porque simboliza aporte, crecimiento y expansión continua.</div></td>
+        <td class="vcell"><div class="vt">Porque genera una imagen mental inmediata y positiva.</div></td>
+        <td class="vcell"><div class="vt">Porque es adaptable, global y fácil de registrar.</div></td>
+      </tr>
+      <tr>
+        <td class="acell"><div class="albl"><span class="aname">Disponibilidad</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+        <td class="vcell"><div class="disp"><div class="dd dh"></div><span class="dl h">ALTA</span></div></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="mfoot">
+    <div class="fleft"><span class="flbl">Nuestra Esencia</span></div>
+    <div class="fsep"></div>
+    <div class="ftxt">Agua que fluye con propósito. Movimiento, calidad y confianza para llegar más lejos, todos los días.</div>
+    <div class="ftags">
+      <div class="ftag"><span class="ftlbl">Agua</span></div>
+      <div class="ftag"><span class="ftlbl">Hielo</span></div>
+      <div class="ftag"><span class="ftlbl">Pureza</span></div>
+      <div class="ftag"><span class="ftlbl">Confianza</span></div>
+      <div class="ftag"><span class="ftlbl">Flujo</span></div>
+      <div class="ftag"><span class="ftlbl">Futuro</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ S7 · INSIGHT FINAL ══ -->
+<div class="slide" id="s6"><div class="sr crm">
+  <div class="abar"></div>
+  <div class="ghost gc">07</div>
+  <div class="sh"><div class="logo ld">sombrero <b>rosa</b></div><div class="tag td">Canning · GBA Sur</div></div>
+  <div class="sbm">
+    <div class="ey er">Insight Final</div>
+    <div class="hl hlg hdk">CADA NOMBRE<br>ES UNA <span class="hro">PIEZA.</span></div>
+    <div class="dv dvr"></div>
+    <div class="ilist">
+      <div class="iitem"><div class="dr"></div><div class="itx">Chequeá qué perfil alinea mejor con la identidad de marca deseada.</div></div>
+      <div class="iitem"><div class="dr"></div><div class="itx">Definir la dirección: ¿tradición, modernidad o distinción premium?</div></div>
+      <div class="iitem"><div class="dr"></div><div class="itx">Próximo paso: curaduría final y selección del nombre con mayor impacto diferencial.</div></div>
+    </div>
+  </div>
+</div></div>
+
+</div><!-- /stage -->
+
+<div class="sdots">
+  <button class="dn on" onclick="go(0,null)"></button>
+  <button class="dn"    onclick="go(1,null)"></button>
+  <button class="dn"    onclick="go(2,null)"></button>
+  <button class="dn"    onclick="go(3,null)"></button>
+  <button class="dn"    onclick="go(4,null)"></button>
+  <button class="dn"    onclick="go(5,null)"></button>
+  <button class="dn"    onclick="go(6,null)"></button>
+</div>
+
+<script>
+const IDS=['s0','s1','s2','s3','s4','s5','s6'];
+const TABS=document.querySelectorAll('.ntab');
+const DOTS=document.querySelectorAll('.dn');
+let cur=0;
+function go(idx,btn){
+  IDS.forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on');});
+  TABS.forEach(t=>t.classList.remove('on'));
+  DOTS.forEach(d=>d.classList.remove('on'));
+  document.getElementById(IDS[idx]).classList.add('on');
+  TABS[idx].classList.add('on');
+  DOTS[idx].classList.add('on');
+  cur=idx;
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'&&cur<IDS.length-1)go(cur+1,null);
+  if(e.key==='ArrowLeft'&&cur>0)go(cur-1,null);
+});
+</script>
+</body>
+</html>
